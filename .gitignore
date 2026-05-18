@@ -1,2 +1,3 @@
 logs/*.log
 cron.log
+.DS_Store
