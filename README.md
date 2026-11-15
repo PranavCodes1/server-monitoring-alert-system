@@ -301,6 +301,25 @@ The script collects:
 
 ---
 
+# 🖥️ Dashboard UI
+
+The `ui/` folder contains a lightweight browser dashboard for reviewing a health report. It runs without a framework or build step.
+
+Start a local web server from the project folder:
+
+```bash
+cd ui
+python3 -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000). Choose **Import log** and select a `system_health-*.log` file from the `logs/` folder. The dashboard reads the report in your browser and updates the CPU, disk, connectivity, activity, and alert sections it can identify.
+
+The overview chart and memory card are preview data. The current Bash script does not expose a live API, and its `vm_stat` output is not converted into a memory percentage. The dashboard does not read the Discord webhook or send alerts; the existing scripts and cron jobs continue to handle monitoring and Discord delivery.
+
+Dashboard controls include activity filters, a selectable display period, alert and help panels, Discord integration details, and a browser-local disk alert threshold preference. The threshold preference affects dashboard interpretation only; the script's server-side alert threshold remains configured in `health_check.sh`.
+
+---
+
 # 📁 Logs
 
 Logs are stored locally inside:
